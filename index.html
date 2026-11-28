@@ -1,0 +1,176 @@
+
+<section class="opening-announcement" dir="rtl">
+  <div class="announcement-content">
+    <span class="announcement-badge">
+      <span class="announcement-dot"></span>
+      قريباً
+    </span>
+
+    <h1>اقترب إعلان الافتتاح</h1>
+
+    <p>جهّزوا أنفسكم، البداية أصبحت قريبة!</p>
+
+    <div class="announcement-decoration">
+      ✦
+    </div>
+  </div>
+</section>
+
+<style>
+.opening-announcement {
+  --announcement-accent: var(
+    --primary-color,
+    var(--primary, var(--accent-color, currentColor))
+  );
+
+  width: min(100%, 850px);
+  margin: 32px auto;
+  padding: clamp(35px, 6vw, 65px) 20px;
+  box-sizing: border-box;
+
+  color: inherit;
+  font-family: inherit;
+  text-align: center;
+
+  background: var(
+    --card-background,
+    color-mix(in srgb, currentColor 4%, transparent)
+  );
+
+  border: 1px solid color-mix(
+    in srgb, currentColor 12%, transparent
+  );
+  border-radius: 24px;
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  opacity: 0;
+  transform: translateY(15px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms ease;
+}
+
+.opening-announcement.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.opening-announcement::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: var(--announcement-accent);
+  opacity: 0.06;
+  filter: blur(65px);
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+}
+
+.announcement-content {
+  position: relative;
+  z-index: 1;
+}
+
+.announcement-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px;
+  margin-bottom: 22px;
+
+  border: 1px solid color-mix(
+    in srgb, var(--announcement-accent) 30%, transparent
+  );
+  border-radius: 30px;
+
+  color: var(--announcement-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.announcement-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--announcement-accent);
+  box-shadow: 0 0 10px var(--announcement-accent);
+  animation: announcement-pulse 1.8s infinite;
+}
+
+.opening-announcement h1 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(25px, 5vw, 42px);
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.opening-announcement p {
+  margin: 12px 0 0;
+  color: inherit;
+  opacity: 0.7;
+  font-size: clamp(14px, 2.5vw, 17px);
+  line-height: 1.8;
+}
+
+.announcement-decoration {
+  margin-top: 25px;
+  color: var(--announcement-accent);
+  font-size: 22px;
+  opacity: 0.8;
+  animation: announcement-float 3s ease-in-out infinite;
+}
+
+@keyframes announcement-pulse {
+  50% { opacity: 0.4; }
+}
+
+@keyframes announcement-float {
+  50% { transform: translateY(-5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-announcement,
+  .announcement-dot,
+  .announcement-decoration {
+    animation: none;
+    transition: none;
+  }
+
+  .opening-announcement {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+
+<script>
+(() => {
+  const announcement = document.querySelector(
+    ".opening-announcement"
+  );
+
+  if (!announcement) return;
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        announcement.classList.add("is-visible");
+        observer.disconnect();
+      }
+    });
+
+    observer.observe(announcement);
+  } else {
+    announcement.classList.add("is-visible");
+  }
+})();
+</script>
+
