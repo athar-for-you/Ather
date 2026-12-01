@@ -305,10 +305,12 @@ h1{background:linear-gradient(100deg,#fff 35%,#a8f0dc);-webkit-background-clip:t
 #nav button{background:#162a38;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:6px 18px;font:inherit;cursor:pointer}
 #nav button:hover,#nav button:focus-visible{border-color:var(--g);outline:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-body.fs #nav{display:none}
+body.fs #nav{display:flex}
 #xf{display:none;position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:30;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff2a;background:#0a141ccc;color:#b9c7d1;font-size:16px;opacity:.55}
 body.fs #xf{display:block}
 html{touch-action:manipulation}
+#nav{height:calc(46px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (pointer:coarse){#nav button{padding:9px 16px;font-size:15px}}
 #fm{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:#0a141ccc;animation:tf .3s both}
 #fm .fb{position:relative;width:100%;max-width:340px;background:#16303f;border:1px solid #2b4a5c;border-radius:16px;padding:44px 24px 24px;text-align:center;box-shadow:0 20px 50px #000a}
 #fm .fx{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff2a;background:#0a141c99;color:#b9c7d1;font-size:16px;cursor:pointer}
@@ -459,8 +461,8 @@ let x0=null,y0=0;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.
 const orb=$('#orb');const start=()=>{orb.classList.add('run');document.getElementById('start').classList.add('run');setTimeout(next,700)};
 orb.onclick=start;orb.onkeydown=e=>{if(e.key==='Enter')start()};
 /* ملاءمة الحجم */
-function fit(){const st=$('#stage'),B=document.body,fl=B.classList.contains('fl')&&innerHeight>innerWidth,vw=fl?innerHeight:innerWidth,vh=fl?innerWidth:innerHeight,pt=!fl&&innerHeight>innerWidth*1.1,W=pt?540:1280,b=(B.classList.contains('nobar')||B.classList.contains('fs'))?0:46,H=pt?Math.round(540*(vh-b)/vw):720;
-st.style.setProperty('--W',W+'px');st.style.setProperty('--H',H+'px');st.style.setProperty('--bo',b/2+'px');st.style.setProperty('--r',fl?'90deg':'0deg');st.classList.toggle('pt',pt);
+function fit(){const st=$('#stage'),B=document.body,fl=B.classList.contains('fl')&&innerHeight>innerWidth,nb=B.classList.contains('nobar')?0:($('#nav').offsetHeight||46),vw=fl?innerHeight-nb:innerWidth,vh=fl?innerWidth:innerHeight,pt=!fl&&innerHeight>innerWidth*1.1,W=pt?540:1280,b=fl?0:nb,H=pt?Math.round(540*(vh-b)/vw):720;
+st.style.setProperty('--W',W+'px');st.style.setProperty('--H',H+'px');st.style.setProperty('--bo',nb/2+'px');st.style.setProperty('--r',fl?'90deg':'0deg');st.classList.toggle('pt',pt);
 st.style.setProperty('--s',Math.min(vw/W,(vh-b)/H))}
 addEventListener('resize',fit);fit();
 let h=1;try{h=parseInt(location.hash.slice(1))||1}catch(e){}
