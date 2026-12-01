@@ -309,6 +309,11 @@ body.fs #nav{display:none}
 #xf{display:none;position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:30;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff2a;background:#0a141ccc;color:#b9c7d1;font-size:16px;opacity:.55}
 body.fs #xf{display:block}
 html{touch-action:manipulation}
+#fm{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:#0a141ccc;animation:tf .3s both}
+#fm .fb{position:relative;width:100%;max-width:340px;background:#16303f;border:1px solid #2b4a5c;border-radius:16px;padding:44px 24px 24px;text-align:center;box-shadow:0 20px 50px #000a}
+#fm .fx{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff2a;background:#0a141c99;color:#b9c7d1;font-size:16px;cursor:pointer}
+#fm p{font-size:20px;line-height:1.8;margin:0 0 22px;color:#f4efe6}
+#fm .fg{width:100%;padding:13px 18px;border:0;border-radius:12px;background:var(--gold);color:#1a1405;font:700 18px Cairo,Tahoma,sans-serif;cursor:pointer}
 @media (pointer:coarse){#fs{border-color:var(--gold);color:var(--gold);background:#2a2412}#nav{gap:10px}#nav button{white-space:nowrap}#tip{max-width:90vw;text-align:center;font-size:15px}}
 </style>
 </head>
@@ -447,7 +452,7 @@ $('#fs').onclick=()=>(FSE()||document.body.classList.contains('fs'))?exitFS():en
 $('#xf').onclick=exitFS;
 document.addEventListener('fullscreenchange',()=>{if(!FSE()&&!document.body.classList.contains('fl')){document.body.classList.remove('fs');try{screen.orientation.unlock()}catch(e){}}setTimeout(fit,200)});
 addEventListener('orientationchange',()=>setTimeout(fit,250));
-if(TCH()&&innerHeight>innerWidth){tip.textContent='اضغط «ملء الشاشة» لعرض أوضح بوضع الكمبيوتر';setTimeout(()=>tip.classList.add('on'),1000);setTimeout(()=>tip.classList.remove('on'),7500)}
+if(!FSE()&&(innerWidth<=600||(TCH()&&Math.min(innerWidth,innerHeight)<=600))){const m=document.createElement('div');m.id='fm';m.innerHTML='<div class="fb"><button class="fx" aria-label="إغلاق">✕</button><p>للحصول على تجربة كاملة اضغط على ملء الشاشة</p><button class="fg">⛶ ملء الشاشة</button></div>';document.body.appendChild(m);const c=()=>m.remove();m.querySelector('.fx').onclick=c;m.onclick=e=>{if(e.target===m)c()};m.querySelector('.fg').onclick=()=>{c();enterFS()}}
 addEventListener('keydown',e=>{if(e.code==='KeyH'){e.preventDefault();if(e.shiftKey)document.documentElement.classList.toggle('nocur');else{document.body.classList.toggle('nobar');fit()}return}if(['ArrowLeft','PageDown',' '].includes(e.key)){e.preventDefault();next()}else if(['ArrowRight','PageUp'].includes(e.key)){prev()}else if(e.key==='Home')go(0);else if(e.key==='End')go(sl.length-1);else if(e.key==='f')$('#fs').click()});
 let x0=null,y0=0;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const fl=document.body.classList.contains('fl')&&innerHeight>innerWidth,dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0,d=fl?dy:dx,v=fl?-dx:dy;if(Math.abs(d)>60&&Math.abs(d)>Math.abs(v)*1.5)d<0?next():prev();x0=null},{passive:true});
 /* الشريحة 2: اضغط للبدء */
