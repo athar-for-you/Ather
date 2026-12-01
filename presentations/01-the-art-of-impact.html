@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="عرض تجريبي قصير عن تحويل الأفكار إلى حكايات تترك أثراً.">
+  <meta name="theme-color" content="#f4f6f1">
+  <title>أثر يبدأ من فكرة — عرض تجريبي</title>
+  <link rel="icon" type="image/svg+xml" href="../athar-logo.svg">
+  <style>
+    :root {
+      --bg: #f4f6f1;
+      --paper: #fffefa;
+      --ink: #1c2b25;
+      --muted: #75827a;
+      --green: #167d69;
+      --green-dark: #123e34;
+      --mint: #dceee5;
+      --line: #e1e8e0;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif; overflow: hidden; -webkit-font-smoothing: antialiased; }
+    button, a { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #45aa91; outline-offset: 4px; }
+    .presentation { width: 100%; min-height: 100svh; position: relative; overflow: hidden; isolation: isolate; }
+    .ambient { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; filter: blur(1px); }
+    .ambient-a { width: 470px; height: 470px; top: -270px; left: -145px; background: #d9eee3; opacity: .7; }
+    .ambient-b { width: 330px; height: 330px; right: -220px; bottom: -185px; border: 1px solid #b8d7c8; }
+    .topbar { position: absolute; z-index: 5; inset: 0 0 auto; height: 74px; padding: 0 clamp(20px, 5vw, 76px); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(28,43,37,.08); }
+    .brand { display: flex; align-items: center; gap: 9px; direction: ltr; text-decoration: none; color: var(--ink); }
+    .brand img { width: 34px; height: 34px; border-radius: 10px; }
+    .brand span { font-size: 13px; font-weight: 800; letter-spacing: -.3px; }
+    .top-meta { color: var(--muted); font-size: 11px; display: flex; align-items: center; gap: 12px; }
+    .top-meta i { width: 5px; height: 5px; display: inline-block; background: var(--green); border-radius: 50%; }
+    .exit-link { padding: 9px 13px; border: 1px solid var(--line); border-radius: 30px; color: var(--muted); text-decoration: none; font-size: 11px; transition: .2s; }
+    .exit-link:hover { color: var(--green); border-color: var(--green); }
+    .slide-stage { position: absolute; inset: 74px 0 92px; display: grid; place-items: center; padding: 28px 6vw; }
+    .slide { width: min(1050px, 100%); min-height: 100%; display: none; align-items: center; position: relative; animation: appear .55s ease both; }
+    .slide.active { display: flex; }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .slide-content { width: 100%; }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; display: flex; align-items: center; gap: 9px; margin-bottom: 21px; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--green); }
+    h1, h2, p { margin-top: 0; }
+    .opening-layout { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 60px; }
+    .opening h1 { max-width: 700px; margin-bottom: 21px; font-size: clamp(48px, 7vw, 88px); line-height: 1.17; font-weight: 850; letter-spacing: -3px; }
+    .opening h1 span { color: var(--green); }
+    .opening p { max-width: 490px; color: var(--muted); font-size: clamp(14px, 1.5vw, 17px); line-height: 2; }
+    .cover-art { width: min(290px, 25vw); aspect-ratio: .82; padding: 24px; border-radius: 15px; background: var(--green-dark); color: #f4fff7; display: flex; flex-direction: column; justify-content: space-between; transform: rotate(4deg); box-shadow: 0 30px 70px rgba(18,62,52,.16); position: relative; }
+    .cover-art::after { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(255,255,255,.2); border-radius: 9px; pointer-events: none; }
+    .cover-top, .cover-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 9px; letter-spacing: 1.4px; color: #b9d8ca; }
+    .cover-word { font-size: clamp(42px, 5vw, 65px); font-weight: 900; text-align: center; letter-spacing: -4px; }
+    .cover-word span { color: #8dd5b8; }
+    .cover-stamp { width: 38px; height: 38px; border: 1px solid #8dd5b8; display: grid; place-items: center; border-radius: 50%; color: #8dd5b8; font-size: 19px; }
+    .slide-number { color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: 2px; margin-bottom: 16px; }
+    .slide-title { max-width: 720px; font-size: clamp(34px, 5vw, 58px); line-height: 1.35; letter-spacing: -1.5px; margin-bottom: 30px; }
+    .slide-title span { color: var(--green); }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 35px; }
+    .step { min-height: 160px; padding: 23px; background: rgba(255,255,255,.67); border: 1px solid var(--line); border-radius: 13px; }
+    .step small { display: block; margin-bottom: 26px; color: var(--green); font-size: 10px; letter-spacing: 1.6px; }
+    .step h3 { margin: 0 0 8px; font-size: 17px; }
+    .step p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .quote-layout { display: grid; grid-template-columns: .22fr 1fr; align-items: start; gap: 20px; max-width: 880px; }
+    .quote-mark { color: var(--green); font-family: Georgia, serif; font-size: 100px; line-height: .8; }
+    .quote-text { font-size: clamp(34px, 5.4vw, 66px); line-height: 1.45; font-weight: 800; letter-spacing: -1.5px; }
+    .quote-text span { color: var(--green); }
+    .quote-note { color: var(--muted); font-size: 13px; margin-top: 20px; }
+    .closing { text-align: center; }
+    .closing .closing-mark { width: 62px; height: 62px; margin: 0 auto 24px; border-radius: 19px; overflow: hidden; box-shadow: 0 12px 25px rgba(18,125,105,.16); }
+    .closing .closing-mark img { display: block; width: 100%; height: 100%; }
+    .closing h2 { font-size: clamp(40px, 6.5vw, 76px); line-height: 1.25; letter-spacing: -2px; margin-bottom: 15px; }
+    .closing h2 span { color: var(--green); }
+    .closing p { color: var(--muted); font-size: 14px; }
+    .closing-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 20px; padding: 13px 18px; background: var(--green); color: white; border-radius: 30px; text-decoration: none; font-size: 12px; transition: transform .2s, background .2s; }
+    .closing-link:hover { transform: translateY(-2px); background: var(--green-dark); }
+    .controls { position: absolute; z-index: 6; inset: auto 0 0; height: 92px; padding: 0 clamp(20px, 5vw, 76px); display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(28,43,37,.08); background: rgba(244,246,241,.82); backdrop-filter: blur(12px); }
+    .slide-counter { display: flex; align-items: baseline; gap: 5px; direction: ltr; color: var(--ink); font-size: 13px; font-weight: 800; }
+    .slide-counter span:last-child { color: var(--muted); font-size: 10px; font-weight: 500; }
+    .progress-wrap { width: min(350px, 35vw); height: 3px; background: #dce5dd; border-radius: 5px; overflow: hidden; }
+    .progress-bar { width: 25%; height: 100%; background: var(--green); transition: width .35s ease; }
+    .control-actions { display: flex; align-items: center; gap: 9px; }
+    .control-btn { width: 39px; height: 39px; border-radius: 50%; border: 1px solid #dce5dd; background: transparent; color: var(--ink); font-size: 18px; display: grid; place-items: center; cursor: pointer; transition: .2s; }
+    .control-btn:hover:not(:disabled) { color: white; background: var(--green); border-color: var(--green); }
+    .control-btn:disabled { opacity: .32; cursor: not-allowed; }
+    .dots { display: flex; align-items: center; gap: 6px; margin-inline: 8px; }
+    .dot-btn { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 10px; background: #cbd7ce; cursor: pointer; transition: .25s; }
+    .dot-btn[aria-current="true"] { width: 20px; background: var(--green); }
+    @media (max-width: 720px) {
+      .topbar { height: 65px; padding-inline: 18px; }
+      .top-meta { display: none; }
+      .slide-stage { inset: 65px 0 82px; padding: 22px 23px; }
+      .opening-layout { grid-template-columns: 1fr; gap: 26px; }
+      .opening h1 { font-size: clamp(43px, 11vw, 65px); letter-spacing: -1.8px; }
+      .opening p { font-size: 13px; }
+      .cover-art { width: 145px; padding: 13px; border-radius: 10px; margin-inline-start: 12px; }
+      .cover-word { font-size: 38px; }
+      .cover-top, .cover-bottom { font-size: 6px; }
+      .cover-stamp { width: 26px; height: 26px; font-size: 13px; }
+      .slide-title { font-size: clamp(31px, 8vw, 45px); }
+      .steps-grid { grid-template-columns: 1fr; gap: 9px; margin-top: 20px; }
+      .step { min-height: 0; padding: 14px 16px; display: grid; grid-template-columns: 38px 1fr; column-gap: 10px; }
+      .step small { grid-row: span 2; margin: 3px 0 0; }
+      .step h3 { font-size: 14px; margin-bottom: 3px; }
+      .step p { font-size: 11px; }
+      .quote-layout { grid-template-columns: 35px 1fr; gap: 8px; }
+      .quote-mark { font-size: 65px; }
+      .quote-text { font-size: clamp(32px, 8vw, 46px); }
+      .controls { height: 82px; padding-inline: 18px; }
+      .progress-wrap { width: min(100px, 19vw); }
+      .dots { gap: 4px; margin-inline: 3px; }
+      .control-btn { width: 35px; height: 35px; }
+    }
+    @media (max-width: 380px) {
+      .exit-link { padding: 8px 10px; font-size: 10px; }
+      .progress-wrap { display: none; }
+      .slide-stage { padding-inline: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="presentation" aria-label="عرض أثر يبدأ من فكرة">
+    <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+    <header class="topbar">
+      <a class="brand" href="../index.html"><img src="../athar-logo.svg" alt=""><span>Athare</span></a>
+      <div class="top-meta"><i></i> عرض تجريبي <span>·</span> THE ART OF IMPACT</div>
+      <a class="exit-link" href="../index.html">العودة إلى العروض ↗</a>
+    </header>
+
+    <div class="slide-stage" id="slideStage">
+      <section class="slide active" aria-label="الشريحة الأولى من أربع">
+        <div class="slide-content opening-layout">
+          <div class="opening">
+            <div class="eyebrow">قصة قصيرة عن الأفكار</div>
+            <h1>أثرٌ يبدأ<br><span>من فكرة.</span></h1>
+            <p>ليست كل الأفكار بحاجة إلى ضجيج كبير. أحياناً، تكفي فكرة واضحة وطريقة صادقة لترك أثر يبقى.</p>
+          </div>
+          <div class="cover-art" aria-hidden="true">
+            <div class="cover-top"><span>ATHARE</span><span>NO. 001</span></div>
+            <div class="cover-word">أثر<span>.</span></div>
+            <div class="cover-bottom"><span>IDEAS INTO STORIES</span><span class="cover-stamp">✳</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" aria-label="الشريحة الثانية من أربع">
+        <div class="slide-content">
+          <div class="slide-number">01 — THE PROCESS</div>
+          <div class="eyebrow">من الفكرة إلى الحكاية</div>
+          <h2 class="slide-title">كل شيء يبدأ بسؤال،<br><span>ثم تتضح الصورة.</span></h2>
+          <div class="steps-grid">
+            <article class="step"><small>01</small><h3>التقط الفكرة</h3><p>امنح فضولك مساحة، فقد تبدأ الحكاية من ملاحظة صغيرة.</p></article>
+            <article class="step"><small>02</small><h3>رتّب المعنى</h3><p>اختر ما يستحق أن يُقال، واترك الباقي خارج الصورة.</p></article>
+            <article class="step"><small>03</small><h3>شاركها بوضوح</h3><p>قدّم فكرتك ببساطة تسمح للآخرين برؤيتها كما تقصد.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" aria-label="الشريحة الثالثة من أربع">
+        <div class="slide-content">
+          <div class="slide-number">02 — THE PRINCIPLE</div>
+          <div class="quote-layout">
+            <div class="quote-mark">“</div>
+            <div>
+              <div class="quote-text">البساطة ليست أن تقول أقل، بل أن تجعل <span>المعنى أوضح.</span></div>
+              <p class="quote-note">حين يختفي التشويش، تظهر الفكرة.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" aria-label="الشريحة الرابعة من أربع">
+        <div class="slide-content closing">
+          <div class="closing-mark"><img src="../athar-logo.svg" alt="شعار أثر"></div>
+          <div class="eyebrow" style="justify-content:center">وهنا تبدأ حكايتك</div>
+          <h2>اجعل لما تقدّمه<br><span>أثراً.</span></h2>
+          <p>شكراً لوقتكم. كانت هذه لمحة بسيطة عن قوة الفكرة الواضحة.</p>
+          <a class="closing-link" href="../index.html">اكتشف المزيد من العروض <span>←</span></a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="controls" aria-label="أدوات التنقل بين الشرائح">
+      <div class="slide-counter" aria-live="polite"><span id="currentSlide">01</span><span>/ 04</span></div>
+      <div class="progress-wrap" role="progressbar" aria-label="تقدم العرض" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="progressTrack"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="control-actions">
+        <div class="dots" id="slideDots" aria-label="اختر شريحة"></div>
+        <button class="control-btn" id="previousBtn" type="button" aria-label="الشريحة السابقة" disabled>›</button>
+        <button class="control-btn" id="nextBtn" type="button" aria-label="الشريحة التالية">‹</button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.slide')];
+      const current = document.getElementById('currentSlide');
+      const bar = document.getElementById('progressBar');
+      const track = document.getElementById('progressTrack');
+      const previous = document.getElementById('previousBtn');
+      const next = document.getElementById('nextBtn');
+      const dots = document.getElementById('slideDots');
+      let index = 0;
+      let touchStartX = 0;
+
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot-btn';
+        dot.setAttribute('aria-label', `اذهب إلى الشريحة ${i + 1}`);
+        dot.addEventListener('click', () => show(i));
+        dots.append(dot);
+      });
+
+      function show(nextIndex) {
+        index = Math.max(0, Math.min(slides.length - 1, nextIndex));
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === index);
+          slide.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+        });
+        [...dots.children].forEach((dot, i) => dot.setAttribute('aria-current', i === index ? 'true' : 'false'));
+        current.textContent = String(index + 1).padStart(2, '0');
+        bar.style.width = `${((index + 1) / slides.length) * 100}%`;
+        track.setAttribute('aria-valuenow', String(index + 1));
+        previous.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+      }
+
+      previous.addEventListener('click', () => show(index - 1));
+      next.addEventListener('click', () => show(index + 1));
+      document.addEventListener('keydown', event => {
+        if (['ArrowLeft', 'ArrowDown', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); show(index + 1); }
+        if (['ArrowRight', 'ArrowUp', 'PageUp'].includes(event.key)) { event.preventDefault(); show(index - 1); }
+        if (event.key === 'Home') show(0);
+        if (event.key === 'End') show(slides.length - 1);
+      });
+      const stage = document.getElementById('slideStage');
+      stage.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].screenX; }, { passive: true });
+      stage.addEventListener('touchend', event => {
+        const difference = event.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(difference) > 55) show(index + (difference < 0 ? 1 : -1));
+      }, { passive: true });
+      show(0);
+    })();
+  </script>
+</body>
+</html>

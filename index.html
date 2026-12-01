@@ -1,176 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="Athare Presentations — مساحة بسيطة لاستكشاف العروض التقديمية.">
+  <title>Athare Presentations</title>
+  <link rel="icon" type="image/svg+xml" href="./athar-logo.svg">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/config.js"></script>
+  <script src="./assets/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="Athare Presentations - الصفحة الرئيسية">
+        <img src="./athar-logo.svg" alt="شعار أثر" width="42" height="42">
+        <span class="brand-copy">
+          <strong>Athare</strong>
+          <small>Presentations</small>
+        </span>
+      </a>
 
-<section class="opening-announcement" dir="rtl">
-  <div class="announcement-content">
-    <span class="announcement-badge">
-      <span class="announcement-dot"></span>
-      قريباً
-    </span>
+      <nav class="header-nav" aria-label="التنقل الرئيسي">
+        <a class="nav-link active" href="#presentations">العروض</a>
+        <a class="nav-link" href="#about">عن المساحة</a>
+      </nav>
 
-    <h1>اقترب إعلان الافتتاح</h1>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل المظهر الداكن" title="تغيير المظهر">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.8 8.8 0 1 0 20.2 15.3Z"/></svg>
+      </button>
+    </header>
 
-    <p>جهّزوا أنفسكم، البداية أصبحت قريبة!</p>
+    <main>
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-mark"></span> مساحة العروض التقديمية</div>
+          <h1 id="heroTitle">كل فكرة تستحق<br><span>أن تُروى.</span></h1>
+          <p class="hero-description">مكان هادئ يجمع العروض والأفكار في تجربة واضحة، بسيطة، وسهلة الاستكشاف.</p>
+          <a class="hero-link" href="#presentations">استكشف العروض <span aria-hidden="true">←</span></a>
+        </div>
 
-    <div class="announcement-decoration">
-      ✦
-    </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-card art-card-back"><span>IDEAS</span><i></i><i></i><i></i></div>
+          <div class="art-card art-card-front">
+            <div class="art-card-top"><span class="art-dot"></span><span>ATHARE / 01</span></div>
+            <div class="art-symbol">أثر<span>.</span></div>
+            <div class="art-card-bottom"><span>THOUGHTS INTO STORIES</span><b>✳</b></div>
+          </div>
+          <span class="art-spark spark-one">✳</span>
+          <span class="art-spark spark-two">·</span>
+        </div>
+
+        <div class="hero-bottom-line"><span>تصفّح بهدوء، واكتشف فكرة جديدة</span><span class="hero-index">01 <i>/</i> 01</span></div>
+      </section>
+
+      <section class="library-section" id="presentations" aria-labelledby="libraryTitle">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">THE LIBRARY</div>
+            <h2 id="libraryTitle">مساحة العروض</h2>
+          </div>
+          <div class="presentation-count" aria-live="polite"><strong id="countNumber">—</strong><span>عرض متاح</span></div>
+        </div>
+
+        <div class="library-tools">
+          <label class="search-box" for="searchInput">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input id="searchInput" type="search" placeholder="ابحث عن عرض..." autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <div class="library-actions">
+            <span class="file-hint"><span class="status-dot"></span> تتحدّث القائمة تلقائياً</span>
+            <button class="refresh-button" id="refreshButton" type="button" aria-label="تحديث قائمة العروض" title="تحديث القائمة">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.7-2L20 12M4 12l2.7 5a7 7 0 0 0 11.7-2"/></svg>
+              <span>تحديث</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="presentations-grid" id="presentationsGrid" aria-live="polite" aria-busy="true">
+          <div class="loading-card"><span></span><span></span><span></span></div>
+          <div class="loading-card"><span></span><span></span><span></span></div>
+          <div class="loading-card"><span></span><span></span><span></span></div>
+        </div>
+        <p class="no-results" id="noResults" hidden>لا توجد عروض تطابق بحثك.</p>
+        <p class="load-error" id="loadError" hidden></p>
+      </section>
+
+      <section class="about-strip" id="about">
+        <div class="about-mark">أ</div>
+        <div class="about-copy">
+          <span>ABOUT ATHARE</span>
+          <h2>المعنى في الفكرة، والأثر في طريقة عرضها.</h2>
+        </div>
+        <p>مساحة صغيرة لعرض الأفكار بشكل جميل وواضح، دون تشتيت.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="./index.html"><img src="./athar-logo.svg" alt="" width="25" height="25"><span>Athare Presentations</span></a>
+      <span>صُنع بعناية <b>✳</b></span>
+      <span class="footer-year">© <span id="yearNow"></span> ATHARE</span>
+    </footer>
   </div>
-</section>
-
-<style>
-.opening-announcement {
-  --announcement-accent: var(
-    --primary-color,
-    var(--primary, var(--accent-color, currentColor))
-  );
-
-  width: min(100%, 850px);
-  margin: 32px auto;
-  padding: clamp(35px, 6vw, 65px) 20px;
-  box-sizing: border-box;
-
-  color: inherit;
-  font-family: inherit;
-  text-align: center;
-
-  background: var(
-    --card-background,
-    color-mix(in srgb, currentColor 4%, transparent)
-  );
-
-  border: 1px solid color-mix(
-    in srgb, currentColor 12%, transparent
-  );
-  border-radius: 24px;
-
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-
-  opacity: 0;
-  transform: translateY(15px);
-  transition:
-    opacity 700ms ease,
-    transform 700ms ease;
-}
-
-.opening-announcement.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.opening-announcement::before {
-  content: "";
-  position: absolute;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  background: var(--announcement-accent);
-  opacity: 0.06;
-  filter: blur(65px);
-  top: -120px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: -1;
-}
-
-.announcement-content {
-  position: relative;
-  z-index: 1;
-}
-
-.announcement-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 7px 15px;
-  margin-bottom: 22px;
-
-  border: 1px solid color-mix(
-    in srgb, var(--announcement-accent) 30%, transparent
-  );
-  border-radius: 30px;
-
-  color: var(--announcement-accent);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.announcement-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--announcement-accent);
-  box-shadow: 0 0 10px var(--announcement-accent);
-  animation: announcement-pulse 1.8s infinite;
-}
-
-.opening-announcement h1 {
-  margin: 0;
-  color: inherit;
-  font-size: clamp(25px, 5vw, 42px);
-  font-weight: 800;
-  line-height: 1.5;
-}
-
-.opening-announcement p {
-  margin: 12px 0 0;
-  color: inherit;
-  opacity: 0.7;
-  font-size: clamp(14px, 2.5vw, 17px);
-  line-height: 1.8;
-}
-
-.announcement-decoration {
-  margin-top: 25px;
-  color: var(--announcement-accent);
-  font-size: 22px;
-  opacity: 0.8;
-  animation: announcement-float 3s ease-in-out infinite;
-}
-
-@keyframes announcement-pulse {
-  50% { opacity: 0.4; }
-}
-
-@keyframes announcement-float {
-  50% { transform: translateY(-5px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .opening-announcement,
-  .announcement-dot,
-  .announcement-decoration {
-    animation: none;
-    transition: none;
-  }
-
-  .opening-announcement {
-    opacity: 1;
-    transform: none;
-  }
-}
-</style>
-
-<script>
-(() => {
-  const announcement = document.querySelector(
-    ".opening-announcement"
-  );
-
-  if (!announcement) return;
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) {
-        announcement.classList.add("is-visible");
-        observer.disconnect();
-      }
-    });
-
-    observer.observe(announcement);
-  } else {
-    announcement.classList.add("is-visible");
-  }
-})();
-</script>
-
+</body>
+</html>
