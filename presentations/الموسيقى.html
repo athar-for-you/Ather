@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a141c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0a141c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>أثر — الموسيقى بين الشرع والعلم</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -309,6 +309,9 @@ body.fs #nav{display:flex}
 #xf{display:none;position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:30;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff2a;background:#0a141ccc;color:#b9c7d1;font-size:16px;opacity:.55}
 body.fs #xf{display:block}
 html{touch-action:manipulation}
+html,body{position:fixed;inset:0;width:100%;height:100vh;height:100dvh}
+#stage{left:calc(50% + var(--lo,0px));top:calc(50% - var(--bo,23px) + var(--to,0px))}
+#sa{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #nav{height:calc(46px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (pointer:coarse){#nav button{padding:9px 16px;font-size:15px}}
 #fm{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:#0a141ccc;animation:tf .3s both}
@@ -323,7 +326,7 @@ html{touch-action:manipulation}
 <svg width="0" height="0" style="position:absolute"><defs><radialGradient id="gl"><stop offset="0" stop-color="#17b985" stop-opacity=".28"/><stop offset="1" stop-color="#17b985" stop-opacity="0"/></radialGradient><linearGradient id="af" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4f56"/><stop offset="1" stop-color="#10283a"/></linearGradient></defs></svg>
 <div id="stage"><div id="pb"></div><div id="sn"></div><div class="orbs"><i></i><i></i><i></i></div><div id="deck"></div><div id="ft">أثر · اترك أثرًا في حياتك</div></div>
 <div id="tip">اضغط H لإخفاء الشريط السفلي · Shift+H لإخفاء المؤشر</div>
-<button id="xf" aria-label="خروج من ملء الشاشة">✕</button><div id="nav"><button id="nx" aria-label="التالي">التالي ◂</button><span id="ct"></span><button id="pv" aria-label="السابق">▸ السابق</button><button id="fs" aria-label="ملء الشاشة">⛶ ملء الشاشة</button></div>
+<button id="xf" aria-label="خروج من ملء الشاشة">✕</button><div id="sa"></div><div id="nav"><button id="nx" aria-label="التالي">التالي ◂</button><span id="ct"></span><button id="pv" aria-label="السابق">▸ السابق</button><button id="fs" aria-label="ملء الشاشة">⛶ ملء الشاشة</button></div>
 
 <script>
 /* ===== أدوات ===== */
@@ -423,7 +426,7 @@ const S=[
 /*25*/CH('② هرمونات التوتر','الموسيقى وهرمونات التوتر: الكورتيزول والأدرينالين',`<p>يُعدّ الكورتيزول والأدرينالين من أهم الهرمونات المرتبطة بالتوتر؛ فالكورتيزول يساعد الجسم على التعامل مع الضغط، بينما يهيّئه الأدرينالين للاستجابة السريعة. وقد تؤثر الموسيقى في هذه الهرمونات حسب نوعها.</p><h3>أضرار ارتفاع هرمونات التوتر</h3><ol><li>تسارع ضربات القلب.</li><li>ارتفاع ضغط الدم مؤقتًا.</li><li>اضطراب النوم.</li><li>الشعور بالقلق والتوتر.</li><li>زيادة التعرّق والتأهب الجسدي.</li></ol>`,bars(['الكورتيزول','الأدرينالين'],[[3,2],[5,7]],['#4f9d85','#e58b7b'],8,['هدوء','موسيقى صاخبة']),'رسم توضيحي بمقياس نسبي، وليس نتيجة دراسة بعينها.'),
 /*26*/CH('② القلب','تأثير الموسيقى الصاخبة والضجيج على القلب وضغط الدم',`<p>لا يقتصر تأثير الضجيج العالي على الأذن فقط، بل قد يؤثر أيضًا في القلب والأوعية الدموية؛ إذ يمكن أن يؤدي إلى تسارع ضربات القلب وارتفاع ضغط الدم، ومع التعرض المتكرر قد يزيد من خطر الإصابة بارتفاع ضغط الدم وأمراض القلب.</p>`,bars(['نبض القلب','الضغط الانقباضي','الضغط الانبساطي'],[[5.4,6.2,7.4]],['#e58b7b'],8,['مستوى نسبي مع الضجيج']),'رسم توضيحي بمقياس نسبي، وليس قياسًا طبيًا.'),
 /*27*/CH('② التستوستيرون','تأثير الموسيقى على هرمون التستوستيرون لدى الرجال والنساء',`<p><b class="g">لا تؤثر الموسيقى في المشاعر فقط، بل قد تؤثر أيضًا في الهرمونات؛</b> فقد أظهرت دراسة أن الاستماع إلى الموسيقى ارتبط بانخفاض مستوى التستوستيرون لدى الرجال، وارتفاعه لدى النساء، بعد جلسة استماع مدتها 30 دقيقة.</p><p>يوضح المبيان أن الاستماع إلى الموسيقى ارتبط بتغيّر مستوى هرمون التستوستيرون؛ حيث انخفض لدى الرجال بنسبة 14%، بينما ارتفع لدى النساء بنسبة 21% مقارنة بمستواه قبل الاستماع، وذلك وفق نتائج دراسة علمية واحدة.</p>`,bars(['قبل الاستماع','بعد الاستماع'],[[100,86],[100,121]],['#5b88bd','#d9809f'],150,['رجال','نساء']),'القيم نسبية: مستوى ما قبل الاستماع = 100 (نتيجة دراسة واحدة).'),
-/*28*/C3('③ الضرر النفسي','الأثر على النفس والمزاج',[['cloud','الاكتئاب',' الأكثر سماعًا للموسيقى كانوا أكثر عرضة للاكتئاب بشكل واضح مقارنة بغيرهم (دراسة ارتباطية).','Primack et al., 2011'],['chat','الكلمات تؤثر في السلوك','الأغاني ذات الكلمات العنيفة تزيد الأفكار والمشاعر العدوانية لدى المستمع.','Anderson et al., 2003'],['door','الهروب والتعلّق','الاعتماد على الموسيقى للهروب من المشاعر السلبية يرتبط بالاجترار والقلق، لا بحلّها.','Miranda & Claes, 2009']]),
+/*28*/C3('③ الضرر النفسي','الأثر على النفس والمزاج',[['cloud','الاكتئاب','المراهقون الأكثر سماعًا للموسيقى كانوا أكثر عرضة للاكتئاب بشكل واضح مقارنة بغيرهم (دراسة ارتباطية).','Primack et al., 2011'],['chat','الكلمات تؤثر في السلوك','الأغاني ذات الكلمات العنيفة تزيد الأفكار والمشاعر العدوانية لدى المستمع.','Anderson et al., 2003'],['door','الهروب والتعلّق','الاعتماد على الموسيقى للهروب من المشاعر السلبية يرتبط بالاجترار والقلق، لا بحلّها.','Miranda & Claes, 2009']]),
 /*29*/C3('④ التركيز والدراسة','هل تذاكر مع الأغاني؟',[['book','ضعف الفهم القرائي','الطلاب الذين ذاكروا مع أغانٍ ذات كلمات حصلوا على درجات أقل في الفهم القرائي من الذين ذاكروا في هدوء، لأن الدماغ يعالج الكلمات المسموعة والمقروءة معًا.','Perham & Currie, 2014'],['brain','تشتّت الذاكرة','«تأثير الصوت غير المرغوب»: الأصوات المتغيرة في الخلفية تُضعف الذاكرة القصيرة وحفظ المعلومات، حتى لو لم ينتبه لها الطالب.','Salamé & Baddeley, 1989']]),
 /*30*/C3('⑤ النوم والسلامة','أضرار في الحياة اليومية',[['moon','نوم أسوأ','من يستمع للموسيقى قبل النوم تلاحقه الألحان في رأسه («اللحن العالق»)، فيتأخر نومه وتقل جودته ويستيقظ أكثر أثناء الليل.','Scullin et al., 2021 — Baylor University'],['car','أخطاء أثناء القيادة','السائقون الشباب ارتكبوا أخطاء أكثر وقادوا باندفاع أكبر أثناء سماع الموسيقى الصاخبة والسريعة.','Brodsky & Slor, 2013']]),
 /*30b*/L('قبل الختام','كيف أتجنّب الموسيقى في هاتفي؟',`<div class="card"><p>توجد الكثير من الحلول، ومن أبسطها:</p><p style="margin:6px 0"><b class="g">حرام ميوت | HaramMute</b></p><p>وهو عبارة عن تطبيق أو إضافة للمتصفح تجعلك تشاهد الفيديوهات دون موسيقى.</p></div>`,'mute'),
@@ -454,6 +457,9 @@ $('#fs').onclick=()=>(FSE()||document.body.classList.contains('fs'))?exitFS():en
 $('#xf').onclick=exitFS;
 document.addEventListener('fullscreenchange',()=>{if(!FSE()&&!document.body.classList.contains('fl')){document.body.classList.remove('fs');try{screen.orientation.unlock()}catch(e){}}setTimeout(fit,200)});
 addEventListener('orientationchange',()=>setTimeout(fit,250));
+function fz(){const s=document.querySelector('.sl.on');if(!s)return;s.style.zoom='';const o=s.scrollHeight-s.clientHeight;if(o>24)s.style.zoom=Math.max(.55,s.clientHeight/s.scrollHeight).toFixed(3)}
+new MutationObserver(ms=>{if(ms.some(m=>m.target.classList.contains('sl')&&m.target.classList.contains('on')&&!(m.oldValue||'').split(' ').includes('on')))fz()}).observe($('#deck'),{attributes:true,attributeFilter:['class'],attributeOldValue:true,subtree:true});
+if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 if(!FSE()&&(innerWidth<=600||(TCH()&&Math.min(innerWidth,innerHeight)<=600))){const m=document.createElement('div');m.id='fm';m.innerHTML='<div class="fb"><button class="fx" aria-label="إغلاق">✕</button><p>للحصول على تجربة كاملة اضغط على ملء الشاشة</p><button class="fg">⛶ ملء الشاشة</button></div>';document.body.appendChild(m);const c=()=>m.remove();m.querySelector('.fx').onclick=c;m.onclick=e=>{if(e.target===m)c()};m.querySelector('.fg').onclick=()=>{c();enterFS()}}
 addEventListener('keydown',e=>{if(e.code==='KeyH'){e.preventDefault();if(e.shiftKey)document.documentElement.classList.toggle('nocur');else{document.body.classList.toggle('nobar');fit()}return}if(['ArrowLeft','PageDown',' '].includes(e.key)){e.preventDefault();next()}else if(['ArrowRight','PageUp'].includes(e.key)){prev()}else if(e.key==='Home')go(0);else if(e.key==='End')go(sl.length-1);else if(e.key==='f')$('#fs').click()});
 let x0=null,y0=0;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const fl=document.body.classList.contains('fl')&&innerHeight>innerWidth,dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0,d=fl?dy:dx,v=fl?-dx:dy;if(Math.abs(d)>60&&Math.abs(d)>Math.abs(v)*1.5)d<0?next():prev();x0=null},{passive:true});
@@ -461,9 +467,9 @@ let x0=null,y0=0;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.
 const orb=$('#orb');const start=()=>{orb.classList.add('run');document.getElementById('start').classList.add('run');setTimeout(next,700)};
 orb.onclick=start;orb.onkeydown=e=>{if(e.key==='Enter')start()};
 /* ملاءمة الحجم */
-function fit(){const st=$('#stage'),B=document.body,fl=B.classList.contains('fl')&&innerHeight>innerWidth,nb=B.classList.contains('nobar')?0:($('#nav').offsetHeight||46),vw=fl?innerHeight-nb:innerWidth,vh=fl?innerWidth:innerHeight,pt=!fl&&innerHeight>innerWidth*1.1,W=pt?540:1280,b=fl?0:nb,H=pt?Math.round(540*(vh-b)/vw):720;
-st.style.setProperty('--W',W+'px');st.style.setProperty('--H',H+'px');st.style.setProperty('--bo',nb/2+'px');st.style.setProperty('--r',fl?'90deg':'0deg');st.classList.toggle('pt',pt);
-st.style.setProperty('--s',Math.min(vw/W,(vh-b)/H))}
+function fit(){const st=$('#stage'),B=document.body,V=window.visualViewport,IW=Math.round(V?V.width:innerWidth),IH=Math.round(V?V.height:innerHeight),sa=getComputedStyle($('#sa')),sT=parseFloat(sa.paddingTop)||0,sR=parseFloat(sa.paddingRight)||0,sL=parseFloat(sa.paddingLeft)||0,fl=B.classList.contains('fl')&&IH>IW,nb=B.classList.contains('nobar')?0:($('#nav').offsetHeight||46),vw=fl?IH-nb:IW-sL-sR,vh=fl?IW:IH-sT,pt=!fl&&IH>IW*1.1,W=pt?540:1280,b=fl?0:nb,H=pt?Math.round(540*(vh-b)/vw):720,lo=fl?0:(sL-sR)/2,to=fl?0:sT/2;
+st.style.setProperty('--W',W+'px');st.style.setProperty('--H',H+'px');st.style.setProperty('--bo',nb/2+'px');st.style.setProperty('--lo',lo+'px');st.style.setProperty('--to',to+'px');st.style.setProperty('--r',fl?'90deg':'0deg');st.classList.toggle('pt',pt);
+st.style.setProperty('--s',Math.min(vw/W,(vh-b)/H));setTimeout(fz,0)}
 addEventListener('resize',fit);fit();
 let h=1;try{h=parseInt(location.hash.slice(1))||1}catch(e){}
 go(h-1);
